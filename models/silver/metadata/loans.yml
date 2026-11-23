@@ -56,3 +56,57 @@ models:
           - dbt_expectations.expect_column_values_to_be_of_type:
               arguments:
                 column_type: DECIMAL(10,2)
+  - name: int_loans
+    description: Loan data with validation/cleaning applied.
+    columns:
+      - name: loan_id
+        description: An id uniquely identifying the loan.
+        data_tests:
+          - not_null
+          - unique
+      - name: member_id
+        description: The id of the member which the item was loaned to.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('int_members')
+                field: member_id
+      - name: item_id
+        description: The id of the item which was loaned out
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_items')
+                field: item_id
+      - name: branch_id
+        description: The id of the branch which the item was loaned out from.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_branches')
+                field: branch_id
+      - name: loan_date
+        description: The date at which the item was loaned out.
+      - name: due_date
+        description: The date which the item must be returned by.
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "> loan_date"
+      - name: return_date
+        description: The date which the item was returned on.
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= loan_date"
+      - name: is_returned
+        description: Boolean variable describing whether the item has been returned. (Used to differentiate between malformed return_date and missing return_date i.e not returned yet)
+      - name: fine_charged
+        description: The fine that was charged when the item was returned.
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+          
