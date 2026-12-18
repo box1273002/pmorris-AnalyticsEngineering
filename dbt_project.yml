@@ -23,5 +23,7 @@ models:
         +materialized: view
       02_validation:
         +materialized: view
+      03_combination:
+        +materialized: view
 vars:
   min_opened_year: 1900
