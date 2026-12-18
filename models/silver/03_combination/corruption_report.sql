@@ -4,7 +4,7 @@ with
         ("branches", "branch_id"),
         ("members", "member_id"),
         ("items", "item_id"),
-        ("loans", "loan_id")
+        ("loans", "loan_id"),
     ] %}
     {% set stages = ["bronze", "stg", "int"] %}
 
