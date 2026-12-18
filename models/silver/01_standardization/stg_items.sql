@@ -20,7 +20,7 @@ with
                         "Reference": ["ref.", "reference"],
                         "Film": ["film", "films"],
                         "Fiction": ["fiction"],
-                        "Non-Fiction": ["nonfiction"],
+                        "Non-fiction": ["nonfiction"],
                     },
                 )
             }} as category,

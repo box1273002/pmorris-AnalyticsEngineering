@@ -1,5 +1,5 @@
 with
-    source as (select * from {{ ref("raw_branches") }}),
+    source as (select * from {{ ref("stg_branches") }}),
 
     -- Filters and clean the data
     filtered as (
