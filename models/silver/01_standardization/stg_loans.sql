@@ -1,14 +1,6 @@
 with
 
-    source as (
-        select *
-        from
-            {{
-                dbt_utils.union_relations(
-                    relations=[ref("raw_loans_2025_H1"), ref("raw_loans_2025_H2")]
-                )
-            }}
-    ),
+    source as (select * from {{ ref("bronze_loans") }}),
 
     -- loan_id,member_id,item_id,branch_id,loan_date,due_date,return_date,fine_charged
     standardized as (

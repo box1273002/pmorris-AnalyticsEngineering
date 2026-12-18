@@ -1,6 +1,6 @@
 with
 
-    source as (select * from {{ ref("raw_items") }}),
+    source as (select * from {{ ref("bronze_items") }}),
 
     standarized as (
         select

@@ -4,8 +4,9 @@ with
         ("branches", "branch_id"),
         ("members", "member_id"),
         ("items", "item_id"),
+        ("loans", "loan_id")
     ] %}
-    {% set stages = ["raw", "stg", "int"] %}
+    {% set stages = ["bronze", "stg", "int"] %}
 
     {% for t, key in tables %}
         -- Get overlapping columns
